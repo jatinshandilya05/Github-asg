@@ -1,0 +1,19 @@
+git init .
+echo "content for feature1" > feature1.txt
+echo "content for feature2" > feature2.txt
+git add .
+git commit -m "Initial commit with feature1 and feature2"
+git branch develop
+git branch feature1
+git branch feature2
+git checkout develop
+echo "some content for develop.txt" > develop.txt
+git stash -u
+git checkout feature1
+echo "new content" > new.txt
+git add new.txt
+git commit -m "Add new.txt in feature1"
+git checkout develop
+git stash pop
+git add develop.txt
+git commit -m "Add develop.txt after unstashing"
